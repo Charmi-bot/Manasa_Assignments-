@@ -1,103 +1,209 @@
-students=[
-    {"Name": "Charmi",
-     "ID": "A001",
-     "marks": {"python": 85,
-               "java": 65,
-               "C++": 70,
-               "JavaScript": 75,
-               "HTML": 48}},
-    {"Name": "Nikhitha",
-     "ID": "A002",
-        "marks": {"python": 75,
-                "java": 50,
-                "C++": 60,
-                "JavaScript": 55,
-                "HTML": 39}}, 
-    {"Name": "DhanaLakshmxmi",
-     "ID": "A003",
-     "marks": {"python": 88,
-               "java": 85,
-               "C++": 42,
-               "JavaScript": 56,
-               "HTML": 65}},
-    {"Name": "Harini",
-     "ID": "A004",
-     "marks": {"python": 92,
-                "java": 38,
-                "C++": 90,
-                "JavaScript": 55,
-                "HTML": 90}},
-    {"Name": "Hemanth",
-     "ID": "A005",
-     "marks": {"python": 80,
-                "java": 75,
-                "C++": 68,
-                "JavaScript": 57,
-                "HTML": 50}},
-    {"Name": "suchith",
-     "ID": "A006",
-     "marks": {"python": 55,
-                "java": 72,
-                "C++": 80,
-                "JavaScript": 88,
-                "HTML": 85}},
-    {"Name": "Sri Sai ",
-     "ID": "A007",
-     "marks": {"python": 68,
-                "java": 85,
-                "C++": 72,
-                "JavaScript": 40,
-                "HTML": 85}},
-    {"Name": "Siddharth",
-     "ID": "A008",
-     "marks": {"python": 30,
-                "java": 88,
-                "C++": 65,
-                "JavaScript": 92,
-                "HTML": 88}},
-    {"Name": "Manasa",
-     "ID": "A009",
-     "marks": {"python": 85,
-                "java": 82,
-                "C++": 60,
-                "JavaScript": 88,
-                "HTML": 65}},
-    {"Name": "Mahendra",
-     "ID": "A010",
-     "marks": {"python": 88,
-                "java": 55,
-                "C++": 82,
-                "JavaScript": 90,
-                "HTML": 75}}
-     ]
-for student in students:
-    marks=student["marks"]
-    total_marks=sum(marks.values())
-    avg_marks=total_marks/len(marks)
-    print("Total Marks:", total_marks)
-    print("Average Marks:", avg_marks)
-    if avg_marks>=90:
-        print("Grade: A")
-    elif avg_marks>=75:
-        print("Grade: B")
-    elif avg_marks>=60:
-        print("Grade: C")
-    elif avg_marks>=40:
-        print("Grade: D")
+Employees=[
+    {
+    "name": "Mahendra",
+    "Id": "E001",
+    "Allocated_budget": 10000,
+    "Expenses": [{"Transportation": 2000},
+                 {"Accommodation": 3000},
+                 {"Food": 1500},
+                 {"Shopping": 1000},
+                 {"Activities": 500}]
+    },
+    {
+        "name": "Siddharth",
+        "Id": "E002",
+        "Allocated_budget": 12000,
+        "Expenses": [{"Transportation": 2500},
+                     {"Accommodation": 4000},
+                     {"Food": 2000},
+                     {"Shopping": 1500},
+                     {"Activities": 1000}]
+    },
+    {
+        "name": "Manasa",
+        "Id": "E003",
+        "Allocated_budget": 15000,
+        "Expenses": [{"Transportation": 3000},
+                     {"Accommodation": 3500},
+                     {"Food": 1800},
+                     {"Shopping": 1200},
+                     {"Activities": 800}]
+    },
+    {
+        "name": "Harini",
+        "Id": "E004",
+        "Allocated_budget": 8000,
+        "Expenses": [{"Transportation": 1500},
+                     {"Accommodation": 2500},
+                     {"Food": 1200},
+                     {"Shopping": 800},
+                     {"Activities": 500}]
+    },
+    {
+        "name": "DhanaLakshmxmi",
+        "Id": "E005",
+        "Allocated_budget": 9000,
+        "Expenses": [{"Transportation": 1800},
+                     {"Accommodation": 2800},
+                     {"Food": 1500},
+                     {"Shopping": 1000},
+                     {"Activities": 2700}]
+    },
+    {
+        "name": "Charmi",
+        "Id": "E006",
+        "Allocated_budget": 11000,
+        "Expenses": [{"Transportation": 2200},
+                     {"Accommodation": 3200},
+                     {"Food": 1700},
+                     {"Shopping": 5000},
+                     {"Activities": 800}]
+    },
+    {
+        "name": "Hemanth",
+        "Id": "E007",
+        "Allocated_budget": 10500,
+        "Expenses": [{"Transportation": 2100},
+                     {"Accommodation": 3100},
+                     {"Food": 1600},
+                     {"Shopping": 1100},
+                     {"Activities": 4700}]
+    },
+    {
+        "name": "suchith",
+        "Id": "E008",
+        "Allocated_budget": 10500,
+        "Expenses": [{"Transportation": 2100},
+                     {"Accommodation": 3100},
+                     {"Food": 1600},
+                     {"Shopping": 1100},
+                     {"Activities": 4700}]
+    }
+]
+#data of the employess
+print("total expenses of each employee")
+for employee in Employees:
+    total_expenses = 0
+
+    for expense in employee["Expenses"]:
+        total_expenses += list(expense.values())[0]
+
+    print(employee["name"], ":", total_expenses)
+#remaning budget and percentage
+    remaining_budget = employee["Allocated_budget"] - total_expenses
+    remaining_budget_percentage = (remaining_budget / employee["Allocated_budget"]) * 100
+    print("Remaining budget percentage for", employee["name"], ":", remaining_budget_percentage, "%")
+    print("Remaining budget for", employee["name"], ":", remaining_budget)
+#categories
+    budget_utilization_percentage = (total_expenses / employee["Allocated_budget"]) * 100
+    print("Budget utilization percentage for", employee["name"], ":", budget_utilization_percentage, "%")
+    if budget_utilization_percentage >100:
+        print(employee["name"], "Budget Exceeded")
+    elif budget_utilization_percentage > 50 and budget_utilization_percentage < 80:
+        print(employee["name"], "Normal spending")
+    elif budget_utilization_percentage > 80 and budget_utilization_percentage < 100:
+        print(employee["name"], "High spending")
     else:
-        print("Fail")
-topper = max(students, key=lambda s: sum(s["marks"].values()))
-print("Topper Name:", topper["Name"])
-for student in students:
-    failed_subjects = []
-    for subject, marks in student["marks"].items():
-        if marks < 40:
-            failed_subjects.append(subject)
-    if failed_subjects:
-        print("Name:", student["Name"])
-        print("Failed Subjects:", failed_subjects)
-total_class_marks = 0
-for student in students:
-    total_class_marks += sum(student["marks"].values())
-class_average = total_class_marks / len(students)
-print("Overall Class Average:", class_average)
+        print(employee["name"], "low spending")
+#highest and lowest spenders
+employee_totals = {}
+for employee in Employees:
+    employee_totals[employee["name"]] = sum(
+        list(expense.values())[0] for expense in employee["Expenses"]
+    )
+highest = max(employee_totals.values())
+lowest = min(employee_totals.values())
+highest_spenders = [name for name, amount in employee_totals.items() if amount == highest]
+lowest_spenders = [name for name, amount in employee_totals.items() if amount == lowest]
+print("Highest spenders:", highest_spenders, "-", highest)
+print("Lowest spenders:", lowest_spenders, "-", lowest)
+#budget exceeded and less than 10
+for employee in Employees:
+    spent = sum(list(x.values())[0] for x in employee["Expenses"])
+    remaining = employee["Allocated_budget"] - spent
+
+    if remaining < 0:
+        print(employee["name"], "- Budget Exceeded")
+    elif remaining < employee["Allocated_budget"] * 0.10:
+        print(employee["name"], "- Less than 10% budget remaining")
+#toatl group budget,total group expenses and avg budget expenses
+total_group_budget = sum(emp["Allocated_budget"] for emp in Employees)
+total_group_expenses = sum(sum(list(x.values())[0] for x in emp["Expenses"]) for emp in Employees)
+average_budget_expenses = total_group_expenses / len(Employees)
+print("Total group budget:", total_group_budget)
+print("Total group expenses:", total_group_expenses)
+print("Average budget expenses:", average_budget_expenses)
+#to idnetify the people who spent 40% in the shopping categories
+for employee in Employees:
+    total_expenses = sum(list(x.values())[0] for x in employee["Expenses"])
+    if total_expenses > average_budget_expenses:
+        print(employee["name"], "above the avg budget expenses")
+for e in Employees:
+    for x in e["Expenses"]:
+        if "Shopping" in x:
+            shopping = x["Shopping"]
+            if shopping > e["Allocated_budget"] * 0.40:
+                print(e["name"], "-spending", shopping)
+#highest amount in the categories wise
+categories = ["Transportation", "Accommodation", "Food", "Shopping", "Activities"]
+for category in categories:
+    highest = 0
+    for e in Employees:
+        for x in e["Expenses"]:
+            if category in x and x[category] > highest:
+                highest = x[category]
+
+    print("\n", category, "- Highest Amount:", highest)
+
+    for e in Employees:
+        for x in e["Expenses"]:
+            if category in x and x[category] == highest:
+                print("Employee:", e["name"])
+#rank of the emoloyess
+rank_of_total_expenses = sorted(
+    Employees,
+    key=lambda x: sum(list(y.values())[0] for y in x["Expenses"]),
+    reverse=True
+)
+rank = 1
+print("\nRank of Employees based on total expenses:")
+for e in rank_of_total_expenses:
+    print(rank, e["name"])
+    rank += 1  
+#finding the employees whose spend more in shopping more than combination of food and transportation
+for e in Employees:
+    food = transportation = shopping = 0
+    for x in e["Expenses"]:
+        if "Food" in x:
+            food = x["Food"]
+        elif "Transportation" in x:
+            transportation = x["Transportation"]
+        elif "Shopping" in x:
+            shopping = x["Shopping"]
+
+    if shopping > food + transportation:
+        print(e["name"]," - Shopping expenses are greater than the sum of Food and Transportation expenses")   
+#toatl expenses,remaining,utilization and categoration on teh utilization 
+for e in Employees:
+    total_expenses = sum(list(x.values())[0] for x in e["Expenses"])
+
+    remaining = e["Allocated_budget"] - total_expenses
+    utilization = (total_expenses / e["Allocated_budget"]) * 100
+
+    if utilization > 100:
+        status = "Budget Exceeded"
+    elif utilization >= 80:
+        status = "High Spending"
+    elif utilization >= 50:
+        status = "Normal Spending"
+    else:
+        status = "Low Spending"
+
+    print("\nEmployee ID:", e["Id"])
+    print("Employee Name:", e["name"])
+
+    print("Total Expenses:", total_expenses)
+    print("Allocated Budget:", e["Allocated_budget"])
+    print("Remaining Budget:", remaining)
+    print("Budget Utilization:", round(utilization, 2), "%")
+    print("Spending Status:", status)
